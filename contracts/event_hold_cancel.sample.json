@@ -1,0 +1,9 @@
+{
+  "type": "event",
+  "version": 1,
+  "timestamp_ms": 154950,
+  "name": "hold_cancel",
+  "hand_id": 3,
+  "x": 0.77,
+  "y": 0.18
+}

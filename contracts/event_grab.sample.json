@@ -1,0 +1,9 @@
+{
+  "type": "event",
+  "version": 1,
+  "timestamp_ms": 155200,
+  "name": "grab",
+  "hand_id": 2,
+  "x": 0.3,
+  "y": 0.55
+}

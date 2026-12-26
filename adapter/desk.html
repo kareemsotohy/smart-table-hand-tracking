@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk alignment check</title>
+<script src="hand-adapter.js" data-mode="movement" data-tap="select" data-select-hold-ms="500"></script>
+<style>
+body { margin:0; background:#101e31; color:#e6efff; font: 500 2.4vmin system-ui; text-align:center }
+header,footer { position:fixed; width:100%; left:0 }
+header { top:3% } footer { bottom:3% }
+button { position:absolute; transform:translate(-50%,-50%); width:14vmin; aspect-ratio:1;
+ border-radius:50%; border:0.4vmin solid #84caff; background:#203e62; color:white;
+ font:600 5vmin system-ui; cursor:pointer }
+button.done { background:#82e8bd; color:#0a3827; border-color:#82e8bd }
+</style>
+</head>
+<body>
+<header>Move one hand, then hold on each number · <output aria-live="polite">0 / 9</output></header>
+<footer>C to calibrate · R to reset · Esc to exit calibration</footer>
+<script>
+const targets = [], score = document.querySelector("output");
+for (let i = 0; i < 9; i++) {
+  const target = document.createElement("button");
+  target.style.left = (15 + i % 3 * 35) + "%";
+  target.style.top = (20 + Math.floor(i / 3) * 30) + "%";
+  target.textContent = i + 1;
+  target.onclick = () => {
+    target.classList.add("done");
+    target.textContent = "✓";
+    score.value = document.querySelectorAll(".done").length + " / 9";
+  };
+  targets.push(target);
+  document.body.appendChild(target);
+}
+window.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.code === "KeyC") HandAdapter.calibrate();
+  if (e.code === "KeyR") {
+    targets.forEach((t, i) => { t.classList.remove("done"); t.textContent = i + 1; });
+    score.value = "0 / 9";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Direct dependencies, pinned to the versions tested on Windows with Python 3.13.
+# constraints.txt pins every indirect dependency too (numpy, matplotlib, ...).
+# mediapipe installs opencv-contrib-python itself; do not add opencv-python
+# as well (two OpenCV packages conflict).
+-c constraints.txt
+mediapipe==1.4.0
+opencv-contrib-python==5.1.0.95
+websockets==17.4
+PyYAML==6.0.5
+pytest==9.2.0

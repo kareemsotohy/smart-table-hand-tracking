@@ -1,0 +1,9 @@
+{
+  "type": "frame",
+  "version": 1,
+  "timestamp_ms": 152340,
+  "hands": [
+    { "id": 1, "x": 0.42, "y": 0.63, "confidence": 0.94 },
+    { "id": 3, "x": 0.77, "y": 0.18, "confidence": 0.88 }
+  ]
+}

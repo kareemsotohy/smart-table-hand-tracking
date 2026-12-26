@@ -1,0 +1,8 @@
+{
+  "*": {
+    "mode": "movement",
+    "tap": "select",
+    "selectHoldMs": 500,
+    "calibInsetPct": 5
+  }
+}

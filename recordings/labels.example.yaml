@@ -1,0 +1,51 @@
+# Example labels file for scripts/evaluate.py (format: recordings/README.md).
+# For a real video, copy this next to it as <video name>.labels.yaml.
+#
+# This one describes a 30 s video of scenario S4 (hold still on 9 targets) followed
+# by a short part of S1. One team member, right hand, normal room light.
+
+scenario: S4
+notes: "right hand, normal room light, camera 1.2 m above the table"
+
+segments:
+  # empty table at the start
+  - {start_s: 0.0, end_s: 2.0, expected_hands: 0}
+
+  # hand comes in from the bottom and moves to target 1
+  - {start_s: 2.0, end_s: 3.0, expected_hands: 1, side: bottom}
+  # holds still on target 1 from 3.0 s; hold_seconds is 1.0 -> select at about 4.0 s
+  - {start_s: 3.0, end_s: 5.0, expected_hands: 1, side: bottom, still: true, note: "target 1, top left"}
+  - {start_s: 5.0, end_s: 5.5, expected_hands: 1}
+  - {start_s: 5.5, end_s: 7.5, expected_hands: 1, still: true, note: "target 2, top middle"}
+  - {start_s: 7.5, end_s: 8.0, expected_hands: 1}
+  - {start_s: 8.0, end_s: 10.0, expected_hands: 1, still: true, note: "target 3, top right"}
+  - {start_s: 10.0, end_s: 10.5, expected_hands: 1}
+  - {start_s: 10.5, end_s: 12.5, expected_hands: 1, still: true, note: "target 4, middle left"}
+  - {start_s: 12.5, end_s: 13.0, expected_hands: 1}
+  - {start_s: 13.0, end_s: 15.0, expected_hands: 1, still: true, note: "target 5, centre"}
+  - {start_s: 15.0, end_s: 15.5, expected_hands: 1}
+  - {start_s: 15.5, end_s: 17.5, expected_hands: 1, still: true, note: "target 6, middle right"}
+  - {start_s: 17.5, end_s: 18.0, expected_hands: 1}
+  - {start_s: 18.0, end_s: 20.0, expected_hands: 1, still: true, note: "target 7, bottom left"}
+  - {start_s: 20.0, end_s: 20.5, expected_hands: 1}
+  - {start_s: 20.5, end_s: 22.5, expected_hands: 1, still: true, note: "target 8, bottom middle"}
+  - {start_s: 22.5, end_s: 23.0, expected_hands: 1}
+  - {start_s: 23.0, end_s: 25.0, expected_hands: 1, still: true, note: "target 9, bottom right"}
+
+  # 25.0-25.5: hand leaves; not sure exactly when, so this gap is not counted
+  - {start_s: 25.5, end_s: 26.5, expected_hands: 0}
+
+  # second hand of the same person comes in from the left, then both are on the table
+  - {start_s: 26.5, end_s: 28.0, expected_hands: 1, side: left}
+  - {start_s: 28.0, end_s: 30.0, expected_hands: 2, note: "both hands moving"}
+
+events:
+  - {time_s: 4.0, name: select, hand: "right"}
+  - {time_s: 6.5, name: select, hand: "right"}
+  - {time_s: 9.0, name: select, hand: "right"}
+  - {time_s: 11.5, name: select, hand: "right"}
+  - {time_s: 14.0, name: select, hand: "right"}
+  - {time_s: 16.5, name: select, hand: "right"}
+  - {time_s: 19.0, name: select, hand: "right"}
+  - {time_s: 21.5, name: select, hand: "right"}
+  - {time_s: 24.0, name: select, hand: "right"}

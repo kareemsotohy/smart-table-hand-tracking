@@ -1,0 +1,35 @@
+source: 0            # webcam index (0, 1, ...), video file path, e.g. recordings/top_view.mp4,
+                     # or network camera URL, e.g. rtsp://user:password@192.168.1.20:554/stream1
+                     # (see docs/camera-setup.md)
+max_hands: 4         # hands to look for, 1-8 (4 children x 2 hands); more makes detection slower
+roi: {x: 0, y: 0, w: 1, h: 1}   # table area in the camera image, 0-1 from the top left.
+                     # Only this rectangle goes to the hand detector, so hands are bigger.
+                     # x: 0, y: 0, w: 1, h: 1 = the whole image. Draw it with:
+                     #   python scripts/roi_picker.py
+width: 1280          # camera only: requested resolution and frame rate
+height: 720
+fps: 30
+preview: true        # camera preview window; false (or main.py --no-preview) for none
+stats_interval_seconds: 5   # print FPS and timing every 5 s; 0 = off
+smoothing_enabled: true     # steady the fingertip (One Euro filter); false: raw points
+smoothing_min_cutoff: 1.0   # Hz. Lower: steadier when still, but slow movements lag more
+smoothing_beta: 10.0        # Higher: less lag when moving, more jitter while moving
+smoothing_d_cutoff: 1.0     # Hz. Smoothing of the speed estimate; rarely needs changing
+smoothing_reset_ms: 300     # a hand missing this long restarts at its new position. Must be
+                            # longer than the time between two frames (e.g. 67 ms at 15 FPS)
+                            # Tune live: python scripts/tune_smoothing.py
+actions_enabled: true   # hold-to-select events; false: the game does its own logic from frames
+hold_seconds: 1.0    # finger held still this long -> select
+hold_radius: 0.03    # how far it may move meanwhile, in 0-1 coordinates
+hold_start_ms: 200   # finger still this long -> hold_start (must be less than hold_seconds)
+hold_grace_ms: 300   # a hold survives the hand missing this long. Must be longer than
+                     # the time between two camera frames (e.g. 67 ms at 15 FPS)
+host: 127.0.0.1      # WebSocket address. 127.0.0.1: games on this computer only.
+                     # 0.0.0.0: also games on other computers (check the firewall)
+port: 8765
+model_path: models/hand_landmarker.task   # relative to this file
+video_mode: realtime       # video file only: realtime (skips late frames) or every_frame
+reconnect_seconds: 3       # webcam only: how long to retry after a disconnect
+reconnect_initial_ms: 500  # network camera: first retry after the stream drops; then twice
+reconnect_max_ms: 5000     # as long each time, up to this. It never gives up (empty
+                           # frames are sent meanwhile)

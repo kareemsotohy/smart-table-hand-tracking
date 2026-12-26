@@ -1,0 +1,11 @@
+# Only for the adapter's browser tests (adapter/tests). Not needed to run the
+# tracker or the adapter, and kept out of requirements.txt so the normal CI
+# does not download a browser.
+#
+#   pip install -r adapter/requirements-test.txt
+#   python -m playwright install chromium
+#   python -m pytest adapter/tests -v
+#
+# The tests use Playwright's sync API, so no asyncio pytest plugin is needed.
+-r ../requirements.txt
+playwright==1.66.1
