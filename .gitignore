@@ -1,0 +1,34 @@
+__pycache__/
+.venv/
+*.task
+!models/hand_landmarker.task
+*.mp4
+*.avi
+recordings/*
+!recordings/README.md
+!recordings/labels.example.yaml
+# check_games.py output: screenshots of the games, never commit
+adapter/reports/
+.pytest_cache/
+.ruff_cache/
+# download_model.py temporary file
+*.part
+# The game team's games: never commit them (or screenshots of them). Keep them
+# outside the repository and serve them with: adapter/dev_server.py --games PATH
+games/
+luka*.html
+toyshop*.html
+zoo-story*.html
+*الدواير*.html
+# Any other HTML page as well; our own pages are listed explicitly
+*.html
+*.htm
+!adapter/demo.html
+
+# Local devices, credentials and desktop metadata
+config.local.yaml
+adapter/*.local.json
+.env
+.env.*
+.DS_Store
+!adapter/desk.html

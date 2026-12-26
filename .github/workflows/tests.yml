@@ -1,0 +1,51 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Everything is pinned: the runner image, the actions (by commit, with the
+# version in the comment), pip, and every Python package (constraints.txt).
+
+jobs:
+  pytest:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6.3.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install pip==26.3.1
+          pip install -r requirements.txt
+
+      - name: Check the model file
+        run: python scripts/download_model.py --check
+
+      - name: Run tests
+        run: pytest -v
+
+  browser-tests:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6.3.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies and Chromium
+        run: |
+          python -m pip install pip==26.3.1
+          pip install -r adapter/requirements-test.txt
+          python -m playwright install chromium
+
+      - name: Run the adapter's browser tests
+        run: python -m pytest adapter/tests -v
